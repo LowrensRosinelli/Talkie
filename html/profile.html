@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Talkie — Profil</title>
+  <link rel="stylesheet" href="../css/tailwind-build.css">
+</head>
+<body class="bg-gray-50">
+  <main class="site-container py-8">
+    <header class="card p-6 mb-6 flex flex-col md:flex-row items-center gap-6">
+      <img class="w-28 h-28 rounded-full object-cover" src="https://via.placeholder.com/112" alt="Profilbilde" />
+      <div class="flex-1">
+        <div class="flex items-center gap-4">
+          <h2 class="text-2xl font-semibold">BrukerNavn</h2>
+          <button class="btn-primary">Følg</button>
+        </div>
+        <p class="text-gray-600 mt-2">Kort bio eller beskrivelse av brukeren.</p>
+        <div class="mt-4 flex gap-6 text-sm">
+          <div><span class="font-semibold">120</span> Følgere</div>
+          <div><span class="font-semibold">80</span> Følger</div>
+          <div><span class="font-semibold">34</span> Innlegg</div>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h3 class="text-lg font-semibold mb-4">Innlegg</h3>
+      <div class="grid gap-4 md:grid-cols-2">
+        <article class="card p-4">
+          <h4 class="font-semibold">Innleggstittel</h4>
+          <p class="text-sm text-gray-700 mt-2">Eksempelinnhold i innlegget.</p>
+        </article>
+
+        <!-- flere innlegg, men gjør ikke noe med det atm :D -->
+      </div>
+    </section>
+  </main>
+</body>
+</html>
