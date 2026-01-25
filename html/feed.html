@@ -1,67 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="no">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Talkie – Feed</title>
-    <link rel="stylesheet" href="../css/style.css" />
-  </head>
-  <body>
-    <header class="top-nav">
-      <div class="brand">Talkie</div>
-      <div class="nav-right">
-        <a href="feed.html">Feed</a>
-        <a href="profile.html">Min profil</a>
-        <button type="button" id="logoutButton">Logg ut</button>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Talkie — Feed</title>
+  <link rel="stylesheet" href="../css/tailwind-build.css">
+</head>
+<body class="bg-gray-50">
+  <header class="bg-white shadow-sm">
+    <div class="site-container flex items-center justify-between py-4">
+      <h1 class="text-xl font-bold">Talkie</h1>
+      <nav class="hidden md:flex space-x-4">
+        <a class="text-sm text-gray-700" href="profile.html">Profil</a>
+        <a class="text-sm text-gray-700" href="index.html">Logg ut</a>
+      </nav>
+      <button class="md:hidden btn-primary">Meny</button>
+    </div>
+  </header>
+
+  <main class="site-container py-6">
+    <div class="mb-6 grid md:grid-cols-3 gap-4">
+      <div class="md:col-span-2">
+        <div class="flex gap-2 mb-4">
+          <input class="input flex-1" type="search" placeholder="Søk i innlegg..." aria-label="Søk" />
+          <select class="input w-40">
+            <option>Nyeste</option>
+            <option>Mest likt</option>
+          </select>
+        </div>
+
+        <!-- Create post (UI-only) -->
+        <div class="card p-4 mb-6">
+          <h2 class="font-semibold mb-2">Lag nytt innlegg</h2>
+          <form>
+            <textarea class="input mb-2" rows="3" placeholder="Hva skjer?"></textarea>
+            <div class="flex justify-end">
+              <button class="btn-primary">Publiser</button>
+            </div>
+          </form>
+        </div>
+
+        
+        <div class="space-y-4">
+          <article class="card p-4">
+            <div class="flex items-start gap-4">
+              <img src="https://via.placeholder.com/64" alt="" class="w-16 h-16 rounded-full object-cover" />
+              <div>
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="font-semibold">Bruker123</h3>
+                    <p class="text-sm text-gray-500">2 timer siden</p>
+                  </div>
+                </div>
+                <p class="mt-2 text-gray-800">Dette er et eksempel på et innlegg i feeden.</p>
+              </div>
+            </div>
+          </article>
+
+          
+        </div>
       </div>
-    </header>
 
-    <main class="page">
-      <section class="feed-header">
-        <h2>Feed</h2>
-        <form id="searchForm" class="feed-search">
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Søk i poster..."
-            aria-label="Søk i poster"
-          />
-          <button type="submit" class="secondary">Søk</button>
-          <button type="button" id="clearSearchButton" class="secondary">
-            Tøm
-          </button>
-        </form>
-      </section>
-
-      <section class="card" style="margin-bottom: 1rem">
-        <h3>Ny post</h3>
-        <form id="createPostForm">
-          <div>
-            <label for="title">Tittel</label>
-            <input type="text" id="title" name="title" required />
-          </div>
-
-          <div>
-            <label for="body">Tekst</label>
-            <textarea id="body" name="body"></textarea>
-          </div>
-
-          <div>
-            <label for="media">Bilde-URL (valgfritt)</label>
-            <input type="url" id="media" name="media" />
-          </div>
-
-          <button type="submit" class="primary">Publiser</button>
-          <p id="createPostMessage" class="error-message"></p>
-        </form>
-      </section>
-
-      <section class="card">
-        <h3>Alle poster</h3>
-        <div id="postsContainer" class="posts-list"></div>
-        <p id="postsError" class="error-message"></p>
-      </section>
-    </main>
-
-    <script type="module" src="../js/feed.js"></script>
-  </body>
+      <aside class="hidden md:block">
+        <div class="card p-4">
+          <h3 class="font-semibold mb-2">Trending</h3>
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li>#frontend</li>
+            <li>#tailwind</li>
+            <li>#talkie</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
 </html>

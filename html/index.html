@@ -1,41 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="no">
   <head>
-    <meta charset="UTF-8" />
-    <title>Talkie – Logg inn</title>
-    <link rel="stylesheet" href="../css/style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Talkie — Logg inn</title>
+    <link rel="stylesheet" href="../css/tailwind-build.css" />
   </head>
-  <body>
-    <div class="auth-wrapper">
-      <div class="auth-header">
-        <h1>Talkie</h1>
-        <p>Logg inn for å se feeden</p>
+
+  <body class="bg-gray-50 min-h-screen flex items-center justify-center">
+    <main class="site-container">
+      <div class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- LOGIN :D:D -->
+        <section class="card p-6">
+          <h1 class="text-2xl font-semibold mb-4">Logg inn</h1>
+
+          <form id="loginForm" action="#">
+            <p id="loginError" class="text-sm text-red-600 mb-3"></p>
+
+            <label class="block mb-2 text-sm" for="loginEmail">E-post</label>
+            <input
+              id="loginEmail"
+              class="input mb-4"
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="navn@eksempel.no"
+            />
+
+            <label class="block mb-2 text-sm" for="loginPassword">Passord</label>
+            <input
+              id="loginPassword"
+              class="input mb-4"
+              type="password"
+              name="password"
+              minlength="8"
+              required
+              autocomplete="current-password"
+              placeholder="Minst 8 tegn"
+            />
+
+            <button class="btn-primary w-full" type="submit">Logg inn</button>
+          </form>
+        </section>
+
+        <!-- REGISTER :D:D:D-->
+        <section class="card p-6">
+          <h2 class="text-xl font-semibold mb-4">Ny bruker?</h2>
+
+          <form id="registerForm" action="#" novalidate>
+            <p id="registerError" class="text-sm text-red-600 mb-3"></p>
+            <p id="registerSuccess" class="text-sm text-green-600 mb-3"></p>
+
+            <label class="block mb-2 text-sm" for="registerEmail">E-post</label>
+            <input
+              id="registerEmail"
+              class="input mb-4"
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="first.last@stud.noroff.no"
+            />
+
+            <label class="block mb-2 text-sm" for="registerPassword">Passord</label>
+            <input
+              id="registerPassword"
+              class="input mb-4"
+              type="password"
+              name="password"
+              minlength="8"
+              required
+              autocomplete="new-password"
+              placeholder="Minst 8 tegn"
+            />
+
+            <label class="block mb-2 text-sm" for="registerName">Visningsnavn</label>
+            <input
+              id="registerName"
+              class="input mb-4"
+              type="text"
+              name="name"
+              minlength="2"
+              required
+              autocomplete="nickname"
+              placeholder="Ditt navn"
+            />
+
+            <label class="block mb-2 text-sm" for="registerAvatar">Avatar URL (valgfritt)</label>
+            <input
+              id="registerAvatar"
+              class="input mb-4"
+              type="url"
+              name="avatar"
+              autocomplete="url"
+              placeholder="https://..."
+            />
+
+            <button class="btn-primary w-full" type="submit">Registrer</button>
+          </form>
+        </section>
       </div>
-
-      <div class="card">
-        <form id="loginForm">
-          <div>
-            <label for="email">E-post</label>
-            <input type="email" id="email" name="email" required />
-          </div>
-
-          <div>
-            <label for="password">Passord</label>
-            <input type="password" id="password" name="password" required />
-          </div>
-
-          <button type="submit" class="primary">Logg inn</button>
-
-          <p id="loginError" class="error-message"></p>
-        </form>
-      </div>
-
-      <p style="margin-top: 1rem; text-align: center">
-        Har du ikke bruker?
-        <a href="register.html">Registrer deg på Talkie</a>
-      </p>
-    </div>
+    </main>
 
     <script type="module" src="../js/login.js"></script>
+    <script type="module" src="../js/register.js"></script>
   </body>
 </html>

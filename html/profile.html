@@ -1,32 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="no">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Talkie – Profil</title>
-    <link rel="stylesheet" href="../css/style.css" />
-  </head>
-  <body>
-    <header class="top-nav">
-      <div class="brand">Talkie</div>
-      <div class="nav-right">
-        <a href="feed.html">Feed</a>
-        <a href="profile.html">Min profil</a>
-        <button type="button" id="logoutButton">Logg ut</button>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Talkie — Profil</title>
+  <link rel="stylesheet" href="../css/tailwind-build.css">
+</head>
+<body class="bg-gray-50">
+  <main class="site-container py-8">
+    <header class="card p-6 mb-6 flex flex-col md:flex-row items-center gap-6">
+      <img class="w-28 h-28 rounded-full object-cover" src="https://via.placeholder.com/112" alt="Profilbilde" />
+      <div class="flex-1">
+        <div class="flex items-center gap-4">
+          <h2 class="text-2xl font-semibold">BrukerNavn</h2>
+          <button class="btn-primary">Følg</button>
+        </div>
+        <p class="text-gray-600 mt-2">Kort bio eller beskrivelse av brukeren.</p>
+        <div class="mt-4 flex gap-6 text-sm">
+          <div><span class="font-semibold">120</span> Følgere</div>
+          <div><span class="font-semibold">80</span> Følger</div>
+          <div><span class="font-semibold">34</span> Innlegg</div>
+        </div>
       </div>
     </header>
 
-    <main class="page">
-      <section class="card">
-        <div id="profileHeader" class="profile-header"></div>
-        <p id="profileError" class="error-message"></p>
-      </section>
+    <section>
+      <h3 class="text-lg font-semibold mb-4">Innlegg</h3>
+      <div class="grid gap-4 md:grid-cols-2">
+        <article class="card p-4">
+          <h4 class="font-semibold">Innleggstittel</h4>
+          <p class="text-sm text-gray-700 mt-2">Eksempelinnhold i innlegget.</p>
+        </article>
 
-      <section class="card" style="margin-top: 1rem">
-        <h3>Poster</h3>
-        <div id="profilePosts" class="posts-list"></div>
-      </section>
-    </main>
-
-    <script type="module" src="../js/profile.js"></script>
-  </body>
+        <!-- flere innlegg, men gjør ikke noe med det atm :D -->
+      </div>
+    </section>
+  </main>
+</body>
 </html>
