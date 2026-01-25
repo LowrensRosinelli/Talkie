@@ -145,8 +145,6 @@ if (createPostForm) {
   });
 }
 
-// Slette fra feed – vi gjør selve slettingen i post.js for å holde api-kall der,
-// men for å ikke overkomplisere, lar vi delete-knappen bare åpne den enkel-posten.
-// (du kan senere bytte til ekte delete direkte her om du vil)
+// god damn. I cant even remember half of this code. omg. Repetition is key, but i havent done it. JS is HARD :D
 
 loadPosts();
